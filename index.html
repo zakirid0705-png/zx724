@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zx724 — Russian Synthwave Artist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #05040d;
+      --bg-panel: rgba(14, 10, 38, 0.72);
+      --neon-violet: #7c5cff;
+      --neon-blue: #4f8cff;
+      --neon-glow: rgba(124, 92, 255, 0.55);
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(92, 62, 224, 0.34), transparent 65%),
+        radial-gradient(circle at 14% 48%, rgba(56, 86, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 88% 58%, rgba(139, 76, 255, 0.20), transparent 48%),
+        linear-gradient(180deg, #070516 0%, #05040d 55%, #04030b 100%);
+      color: #eef1ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(22, 16, 56, 0.74) 0%, rgba(9, 7, 24, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(134, 114, 255, 0.28);
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(210, 204, 255, 0.12);
+    }
+
+    .neon-pill {
+      background: linear-gradient(90deg, rgba(79, 140, 255, 0.22), rgba(124, 92, 255, 0.32));
+      border: 1px solid rgba(154, 134, 255, 0.78);
+      box-shadow:
+        0 0 18px rgba(124, 92, 255, 0.45),
+        inset 0 0 12px rgba(154, 134, 255, 0.24);
+      transition: all 0.22s ease;
+    }
+
+    .neon-pill:hover {
+      background: linear-gradient(90deg, rgba(79, 140, 255, 0.36), rgba(124, 92, 255, 0.52));
+      box-shadow:
+        0 0 28px rgba(124, 92, 255, 0.78),
+        0 0 42px rgba(79, 140, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .hero-logo {
+      font-style: italic;
+      background: linear-gradient(180deg, #ffffff 0%, #d4d8ff 52%, #7f8dff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 0 22px rgba(124, 92, 255, 0.65))
+        drop-shadow(0 0 44px rgba(79, 140, 255, 0.35));
+    }
+
+    .hero-scene {
+      background:
+        linear-gradient(180deg, rgba(7, 5, 22, 0.18) 0%, rgba(7, 5, 22, 0.55) 68%, rgba(5, 4, 13, 1) 100%),
+        radial-gradient(circle at 76% 24%, rgba(190, 185, 255, 0.42) 0%, rgba(92, 62, 224, 0.22) 28%, transparent 56%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(124, 92, 255, 0.05) 0px,
+          rgba(124, 92, 255, 0.05) 2px,
+          transparent 2px,
+          transparent 26px
+        ),
+        linear-gradient(135deg, #0b0924 0%, #1b1146 48%, #0d1233 100%);
+    }
+
+    .platform-btn {
+      background: rgba(20, 15, 49, 0.72);
+      border: 1px solid rgba(132, 114, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.22s ease;
+    }
+
+    .platform-btn:hover {
+      border-color: rgba(167, 148, 255, 0.9);
+      background: rgba(88, 63, 214, 0.32);
+      box-shadow: 0 0 20px rgba(124, 92, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .release-card {
+      background: rgba(15, 11, 39, 0.78);
+      border: 1px solid rgba(132, 114, 255, 0.26);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .release-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(164, 146, 255, 0.78);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(124, 92, 255, 0.28);
+    }
+
+    input[type="range"].synth-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(165, 153, 255, 0.24);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].synth-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px #9d82ff, 0 0 18px #4f8cff;
+      cursor: pointer;
+    }
+
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #dce0ff, #7c5cff);
+      transition: height 0.2s ease;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 28%; }
+      50% { height: 100%; }
+    }
+
+    .is-playing .eq-bar:nth-child(1) { animation: eqPulse 0.75s ease-in-out infinite 0.0s; }
+    .is-playing .eq-bar:nth-child(2) { animation: eqPulse 0.55s ease-in-out infinite 0.2s; }
+    .is-playing .eq-bar:nth-child(3) { animation: eqPulse 0.85s ease-in-out infinite 0.1s; }
+    .is-playing .eq-bar:nth-child(4) { animation: eqPulse 0.65s ease-in-out infinite 0.35s; }
+    .is-playing .eq-bar:nth-child(5) { animation: eqPulse 0.7s ease-in-out infinite 0.15s; }
+
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-violet-500/35 selection:text-white">
+
+  <!-- TOP NAVIGATION -->
+  <header id="top" class="sticky top-0 z-40 backdrop-blur-xl bg-[#060512]/75 border-b border-violet-400/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="font-display italic font-bold text-2xl tracking-tight hero-logo">zx724</a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm">
+        <a href="#top" class="neon-pill px-4 py-1.5 rounded-full text-white font-medium">Главная</a>
+        <a href="#about" class="px-4 py-1.5 rounded-full text-slate-300 hover:text-white transition">О себе</a>
+        <a href="#releases" class="px-4 py-1.5 rounded-full text-slate-300 hover:text-white transition">Релизы</a>
+        <a href="#upcoming" class="px-4 py-1.5 rounded-full text-slate-300 hover:text-white transition">Будущее</a>
+        <a href="#links" class="px-4 py-1.5 rounded-full text-slate-300 hover:text-white transition">Ссылки</a>
+      </nav>
+
+      <div id="header-eq" class="flex items-end gap-[3px] h-5 px-2" title="Статус плеера">
+        <span class="eq-bar h-2"></span>
+        <span class="eq-bar h-4"></span>
+        <span class="eq-bar h-3"></span>
+        <span class="eq-bar h-5"></span>
+        <span class="eq-bar h-2"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-14 space-y-6">
+
+    <!-- HERO SECTION -->
+    <section class="relative rounded-3xl overflow-hidden border border-violet-400/25 hero-scene shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+      <!-- Decorative Moon & Skyline SVG -->
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-80" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="moonGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f2f0ff" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#a69eff" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#4f8cff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="930" cy="118" r="115" fill="url(#moonGrad)" />
+        <g fill="#09071a" opacity="0.92">
+          <rect x="640" y="250" width="44" height="210" />
+          <rect x="692" y="210" width="54" height="250" />
+          <rect x="754" y="275" width="38" height="185" />
+          <rect x="802" y="185" width="66" height="275" />
+          <rect x="878" y="240" width="52" height="220" />
+          <rect x="938" y="160" width="76" height="300" />
+          <rect x="1024" y="220" width="58" height="240" />
+          <rect x="1092" y="265" width="68" height="195" />
+        </g>
+        <g fill="#9db6ff" opacity="0.48">
+          <rect x="706" y="232" width="6" height="4" />
+          <rect x="720" y="244" width="6" height="4" />
+          <rect x="818" y="210" width="7" height="4" />
+          <rect x="836" y="228" width="7" height="4" />
+          <rect x="956" y="188" width="8" height="4" />
+          <rect x="976" y="208" width="8" height="4" />
+          <rect x="1040" y="246" width="6" height="4" />
+        </g>
+      </svg>
+
+      <div class="relative z-10 px-6 sm:px-12 py-12 sm:py-16 flex flex-col justify-between min-h-[340px] sm:min-h-[390px]">
+        <div class="max-w-xl">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-indigo-200/80 mb-3">
+            Russian Synthwave Artist
+          </p>
+          <h1 class="font-display font-bold text-6xl sm:text-7xl md:text-8xl tracking-tight hero-logo leading-none">
+            zx724
+          </h1>
+          <p class="text-sm sm:text-lg text-indigo-100/85 tracking-wide mt-3 font-light">
+            music for your memories...
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <button id="hero-play-btn" type="button" class="neon-pill px-6 py-3 rounded-xl text-sm font-semibold text-white flex items-center gap-2.5">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Слушать музыку
+            </button>
+            <a href="#about" class="text-sm text-indigo-200/85 hover:text-white underline underline-offset-4 decoration-violet-400/60 transition">
+              Обо мне ↓
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-2 text-[11px] text-indigo-200/70">
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-violet-300/20">Уфа • Dark Synthwave</span>
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-violet-300/20">Music for your memories</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL AUDIO PLAYER BAR -->
+    <section id="player-section" class="glass-panel rounded-2xl px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row items-center gap-4">
+        <!-- Cover + Title -->
+        <div class="flex items-center gap-3.5 w-full lg:w-[30%] min-w-0">
+          <div class="relative w-12 h-12 rounded-xl overflow-hidden border border-violet-300/35 shrink-0 bg-[#140f34]">
+            <img id="player-cover" src="" alt="Обложка трека" class="w-full h-full object-cover" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div id="player-title" class="font-display font-semibold text-sm sm:text-base text-white truncate">Cold Memory</div>
+            <div id="player-artist" class="text-xs text-indigo-200/70 truncate">zx724 • WebAudio Synth Preview</div>
+          </div>
+        </div>
+
+        <!-- Transport + Progress -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-[46%]">
+          <div class="flex items-center gap-3 shrink-0">
+            <button id="prev-btn" type="button" class="p-2 rounded-lg text-indigo-100/80 hover:text-white hover:bg-white/5 transition" aria-label="Предыдущий трек">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button id="play-btn" type="button" class="w-10 h-10 rounded-full neon-pill flex items-center justify-center text-white" aria-label="Воспроизвести или пауза">
+              <svg id="icon-play" class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="icon-pause" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <button id="next-btn" type="button" class="p-2 rounded-lg text-indigo-100/80 hover:text-white hover:bg-white/5 transition" aria-label="Следующий трек">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full text-[11px] font-mono text-indigo-200/75">
+            <span id="current-time">00:00</span>
+            <input id="seek-slider" type="range" min="0" max="100" value="0" class="synth-range flex-1" aria-label="Перемотка" />
+            <span id="total-time">03:12</span>
+          </div>
+        </div>
+
+        <!-- Volume + Fullscreen -->
+        <div class="flex items-center justify-end gap-3 w-full lg:w-[24%]">
+          <svg class="w-4 h-4 text-indigo-200/75 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" />
+          </svg>
+          <input id="volume-slider" type="range" min="0" max="100" value="65" class="synth-range w-24 sm:w-28" aria-label="Громкость" />
+          <button id="fullscreen-btn" type="button" class="p-2 rounded-lg text-indigo-100/80 hover:text-white hover:bg-white/5 transition" title="Полноэкранный режим" aria-label="Полноэкранный режим">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-COLUMN ROW: ABOUT + PLATFORMS -->
+    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- ABOUT CARD -->
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between">
+        <div class="pointer-events-none absolute -right-12 -bottom-12 w-72 h-72 rounded-full bg-indigo-500/15 blur-3xl"></div>
+        <div class="relative z-10">
+          <div class="text-[11px] uppercase tracking-[0.22em] text-indigo-300/75 mb-2">/ ОБО МНЕ</div>
+          <h2 class="font-display italic font-bold text-3xl sm:text-4xl text-white mb-4">
+            Привет, я <span class="hero-logo">zx724</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed mb-3">
+            Я — Закир Хайруллин, музыкант из России, город Уфа. Создаю современный дарк-синтвейв, вдохновляясь атмосферой <span class="text-indigo-200 font-medium">Narvent</span>, ночными воспоминаниями и кинематографичными эмоциями.
+          </p>
+          <p class="text-sm sm:text-base text-slate-300/85 leading-relaxed">
+            Моя цель — передавать эмоции и создавать саундтреки к самым важным моментам в жизни.
+          </p>
+        </div>
+
+        <div class="relative z-10 mt-6 flex flex-wrap items-center gap-3">
+          <button id="open-about-modal" type="button" class="neon-pill px-5 py-2.5 rounded-xl text-sm font-medium text-white inline-flex items-center gap-2">
+            Узнать больше <span aria-hidden="true">→</span>
+          </button>
+          <span class="text-xs text-indigo-200/60">Обложки: <code class="text-indigo-200">/assets/covers/</code> + Google Drive helper</span>
+        </div>
+      </div>
+
+      <!-- PLATFORMS CARD -->
+      <div id="links" class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <div>
+          <h2 class="text-xs uppercase tracking-[0.22em] text-indigo-200/85 font-semibold mb-4">
+            Слушайте на платформах
+          </h2>
+          <div class="grid grid-cols-3 gap-3">
+            <!-- Spotify -->
+            <a href="https://open.spotify.com/artist/2S31nPf3S16aSvpSze65nj?si=XoHe-OxDT-SCkYeBBhQ7Tw&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 text-center" title="Spotify">
+              <svg class="w-5 h-5 fill-current text-indigo-100" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.75.75 0 01-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 01-.33-1.46c4.58-1.05 8.5-.6 11.67 1.33.36.22.47.68.24 1.04zm1.23-2.74a.94.94 0 01-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 01-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.31 1.29zm.11-2.85c-3.87-2.3-10.26-2.51-13.97-1.38a1.12 1.12 0 11-.65-2.15c4.26-1.29 11.32-1.04 15.79 1.61a1.12 1.12 0 01-1.17 1.92z"/></svg>
+              <span class="text-[11px] text-indigo-100/90 font-medium">Spotify</span>
+            </a>
+
+            <!-- Яндекс Музыка -->
+            <a href="https://music.yandex.ru/artist/15892383?ref_id=18FB181D-3D01-416F-8E20-2BF026A5F1E9&utm_medium=copy_link" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 text-center" title="Яндекс Музыка">
+              <svg class="w-5 h-5 fill-current text-indigo-100" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1.9 13.8h-1.8V9.7l-2.7 4.2H7.8l2.8-4.1c-1.3-.4-2.1-1.3-2.1-2.6 0-1.7 1.3-2.7 3.3-2.7h2.1v12.1zm0-10.4h-.4c-1 0-1.6.5-1.6 1.2 0 .8.6 1.3 1.6 1.3h.4V6.4z"/></svg>
+              <span class="text-[11px] text-indigo-100/90 font-medium">Я.Музыка</span>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://youtube.com/@izx724?si=-4UpbiwdwAhepstG" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 text-center" title="YouTube">
+              <svg class="w-5 h-5 fill-current text-indigo-100" viewBox="0 0 24 24"><path d="M21.6 7.2a2.75 2.75 0 00-1.94-1.95C17.95 4.8 12 4.8 12 4.8s-5.95 0-7.66.45A2.75 2.75 0 002.4 7.2 28.8 28.8 0 002 12a28.8 28.8 0 00.4 4.8 2.75 2.75 0 001.94 1.95c1.71.45 7.66.45 7.66.45s5.95 0 7.66-.45a2.75 2.75 0 001.94-1.95A28.8 28.8 0 0022 12a28.8 28.8 0 00-.4-4.8zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg>
+              <span class="text-[11px] text-indigo-100/90 font-medium">YouTube</span>
+            </a>
+
+            <!-- VK Музыка -->
+            <a href="https://vk.ru/artist/zx724" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 text-center" title="VK Музыка">
+              <svg class="w-5 h-5 fill-current text-indigo-100" viewBox="0 0 24 24"><path d="M12.8 17.5c-5.4 0-8.5-3.7-8.6-9.8h2.7c.1 4.5 2.1 6.4 3.7 6.8V7.7h2.6v3.9c1.6-.2 3.3-2 3.9-3.9h2.6c-.4 2.4-2.2 4.2-3.5 4.9 1.3.6 3.4 2.2 4.2 4.9h-2.9c-.6-1.9-2.1-3.4-4.1-3.6v3.6h-.3z"/></svg>
+              <span class="text-[11px] text-indigo-100/90 font-medium">VK Музыка</span>
+            </a>
+
+            <!-- Telegram -->
+            <a href="https://t.me/zx724music" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 text-center" title="Telegram">
+              <svg class="w-5 h-5 fill-current text-indigo-100" viewBox="0 0 24 24"><path d="M9.8 18.6l.3-4.2 7.7-6.9c.3-.3-.1-.5-.5-.2L7.7 13.3 3.6 12c-.9-.3-.9-.9.2-1.3l16-6.2c.7-.3 1.4.2 1.2 1.3l-2.7 12.8c-.2.9-.7 1.1-1.5.7l-4.2-3.1-2 1.9c-.2.2-.4.4-.8.4z"/></svg>
+              <span class="text-[11px] text-indigo-100/90 font-medium">Telegram</span>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@zx724music" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 text-center" title="TikTok">
+              <svg class="w-5 h-5 fill-current text-indigo-100" viewBox="0 0 24 24"><path d="M16.6 3h-2.8v11.6a2.6 2.6 0 11-2.6-2.6c.3 0 .6 0 .8.1V9.3a5.4 5.4 0 104.6 5.3V8.7a7.2 7.2 0 004.2 1.3V7.2A4.4 4.4 0 0116.6 3z"/></svg>
+              <span class="text-[11px] text-indigo-100/90 font-medium">TikTok</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-violet-300/15 flex items-center justify-between gap-3">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-indigo-200/70">Следите за мной</span>
+          <div class="flex items-center gap-2.5">
+            <a href="https://www.instagram.com/zx.724?gwpx=YTg2anZsMms5bHFn&utm_source=qr" target="_blank" rel="noopener noreferrer" class="platform-btn w-9 h-9 rounded-xl flex items-center justify-center" title="Instagram" aria-label="Instagram">
+              <svg class="w-4 h-4 fill-current text-indigo-100" viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0122 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8A5.8 5.8 0 012 16.2V7.8A5.8 5.8 0 017.8 2zm8.2 2H8a4 4 0 00-4 4v8a4 4 0 004 4h8a4 4 0 004-4V8a4 4 0 00-4-4zm-4 3.5A4.5 4.5 0 117.5 12 4.5 4.5 0 0112 7.5zm0 2A2.5 2.5 0 1014.5 12 2.5 2.5 0 0012 9.5zm5.25-3.25a1.05 1.05 0 11-1.05 1.05 1.05 1.05 0 011.05-1.05z"/></svg>
+            </a>
+            <a href="https://t.me/zx724music" target="_blank" rel="noopener noreferrer" class="platform-btn w-9 h-9 rounded-xl flex items-center justify-center" title="Telegram" aria-label="Telegram">
+              <svg class="w-4 h-4 fill-current text-indigo-100" viewBox="0 0 24 24"><path d="M9.8 18.6l.3-4.2 7.7-6.9c.3-.3-.1-.5-.5-.2L7.7 13.3 3.6 12c-.9-.3-.9-.9.2-1.3l16-6.2c.7-.3 1.4.2 1.2 1.3l-2.7 12.8c-.2.9-.7 1.1-1.5.7l-4.2-3.1-2 1.9c-.2.2-.4.4-.8.4z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@zx724music" target="_blank" rel="noopener noreferrer" class="platform-btn w-9 h-9 rounded-xl flex items-center justify-center" title="TikTok" aria-label="TikTok">
+              <svg class="w-4 h-4 fill-current text-indigo-100" viewBox="0 0 24 24"><path d="M16.6 3h-2.8v11.6a2.6 2.6 0 11-2.6-2.6c.3 0 .6 0 .8.1V9.3a5.4 5.4 0 104.6 5.3V8.7a7.2 7.2 0 004.2 1.3V7.2A4.4 4.4 0 0116.6 3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELEASES + UPCOMING ROW -->
+    <section id="releases" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- RELEASES GRID -->
+      <div class="lg:col-span-8 glass-panel rounded-3xl p-6 sm:p-7">
+        <div class="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.22em] text-indigo-300/75">/ РЕЛИЗЫ</div>
+            <h2 class="font-display italic font-bold text-2xl sm:text-3xl text-white">Моя музыка</h2>
+          </div>
+          <button id="toggle-all-releases" type="button" class="text-xs sm:text-sm text-indigo-200 hover:text-white underline underline-offset-4 transition">
+            Все релизы (10) →
+          </button>
+        </div>
+
+        <div id="releases-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+      </div>
+
+      <!-- UPCOMING RELEASES -->
+      <div id="upcoming" class="lg:col-span-4 glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-10 -bottom-10 w-52 h-52 rounded-full bg-violet-500/20 blur-3xl"></div>
+        <div class="relative z-10">
+          <div class="text-[11px] uppercase tracking-[0.22em] text-indigo-300/75 mb-1">// БУДУЩИЕ РЕЛИЗЫ</div>
+          <h2 class="font-display font-bold text-xl text-white mb-5">Скоро на площадках</h2>
+
+          <ul id="upcoming-list" class="space-y-4"></ul>
+        </div>
+
+        <div class="relative z-10 mt-6 pt-4 border-t border-violet-300/15 flex items-center justify-between text-xs text-indigo-200/75">
+          <span>Анонсы и демки</span>
+          <a href="https://t.me/zx724music" target="_blank" rel="noopener noreferrer" class="text-indigo-200 hover:text-white font-medium">
+            @zx724music →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM BANNER -->
+    <section class="relative rounded-3xl overflow-hidden border border-violet-400/25 hero-scene">
+      <div class="relative z-10 px-6 sm:px-10 py-8 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div>
+          <div class="font-display font-bold text-xl sm:text-2xl tracking-[0.18em] text-white flex items-center gap-2.5">
+            THANK YOU FOR BEING HERE
+            <span class="text-indigo-200/80">♡</span>
+          </div>
+          <p class="text-xs sm:text-sm tracking-[0.18em] text-indigo-200/80 mt-1">
+            Music. Feelings. Forever.
+          </p>
+        </div>
+
+        <a href="https://t.me/zx724music" target="_blank" rel="noopener noreferrer" class="neon-pill px-6 py-3 rounded-xl text-sm font-semibold text-white inline-flex items-center gap-2 shrink-0">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9.8 18.6l.3-4.2 7.7-6.9c.3-.3-.1-.5-.5-.2L7.7 13.3 3.6 12c-.9-.3-.9-.9.2-1.3l16-6.2c.7-.3 1.4.2 1.2 1.3l-2.7 12.8c-.2.9-.7 1.1-1.5.7l-4.2-3.1-2 1.9c-.2.2-.4.4-.8.4z"/></svg>
+          Подписаться
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-violet-400/15 bg-[#04030c]/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-4">
+        <a href="#top" class="font-display italic font-bold text-xl hero-logo">zx724</a>
+        <span>© 2026 zx724. All rights reserved.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-indigo-200/80">
+        <a href="https://t.me/zx724music" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Telegram</a>
+        <a href="https://youtube.com/@izx724?si=-4UpbiwdwAhepstG" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">YouTube</a>
+        <a href="https://open.spotify.com/artist/2S31nPf3S16aSvpSze65nj?si=XoHe-OxDT-SCkYeBBhQ7Tw&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Spotify</a>
+        <a href="https://music.yandex.ru/artist/15892383?ref_id=18FB181D-3D01-416F-8E20-2BF026A5F1E9&utm_medium=copy_link" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Яндекс Музыка</a>
+        <a href="https://vk.ru/artist/zx724" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">VK</a>
+        <button id="scroll-top-btn" type="button" class="w-8 h-8 rounded-full platform-btn flex items-center justify-center text-white" aria-label="Наверх">
+          ↑
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ABOUT MODAL -->
+  <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-6 sm:p-8 relative space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.22em] text-indigo-300/75">Студия и концепция</div>
+          <h3 class="font-display italic font-bold text-2xl text-white mt-1">zx724 — Закир Хайруллин</h3>
+        </div>
+        <button type="button" data-close-modal="about-modal" class="w-8 h-8 rounded-lg platform-btn text-indigo-100" aria-label="Закрыть">✕</button>
+      </div>
+      <p class="text-sm text-slate-200/90 leading-relaxed">
+        Проект <strong class="text-white">zx724</strong> из Уфы объединяет холодный ночной синтвейв, эмо-атмосферу и воспоминания в звуке.
+      </p>
+      <div class="rounded-2xl bg-black/35 border border-violet-300/20 p-4 space-y-2 text-xs sm:text-sm text-indigo-100/90">
+        <div><span class="text-indigo-300">Жанр:</span> Dark Synthwave / Chillwave</div>
+        <div><span class="text-indigo-300">Город:</span> Уфа, Россия</div>
+        <div><span class="text-indigo-300">Обложки:</span> Папка Google Drive <span class="font-mono break-all">1Yecqm-f6gUNcV5EdkAZC87orlOF_Hblp</span></div>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Для продакшена положи подписанные обложки в <code class="text-indigo-200">/assets/covers/</code> — хелпер <code class="text-indigo-200">resolveCoverUrl()</code> автоматически подхватит локальный файл или задействует резервный неоновый арт, если Google Drive блокирует hotlink.
+      </p>
+      <div class="pt-2 flex justify-end">
+        <button type="button" data-close-modal="about-modal" class="neon-pill px-5 py-2 rounded-xl text-sm font-medium text-white">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RELEASE LINKS MODAL -->
+  <div id="release-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 relative space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <img id="modal-release-cover" src="" alt="" class="w-14 h-14 rounded-xl object-cover border border-violet-300/35" />
+          <div>
+            <h3 id="modal-release-title" class="font-display font-bold text-xl text-white"></h3>
+            <p id="modal-release-meta" class="text-xs text-indigo-200/75"></p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="release-modal" class="w-8 h-8 rounded-lg platform-btn text-indigo-100" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-sm">
+        <a href="https://music.yandex.ru/artist/15892383?ref_id=18FB181D-3D01-416F-8E20-2BF026A5F1E9&utm_medium=copy_link" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-xl px-4 py-2.5 text-center font-medium text-white">Яндекс Музыка</a>
+        <a href="https://open.spotify.com/artist/2S31nPf3S16aSvpSze65nj?si=XoHe-OxDT-SCkYeBBhQ7Tw&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-xl px-4 py-2.5 text-center font-medium text-white">Spotify</a>
+        <a href="https://vk.ru/artist/zx724" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-xl px-4 py-2.5 text-center font-medium text-white">VK Музыка</a>
+        <a href="https://youtube.com/@izx724?si=-4UpbiwdwAhepstG" target="_blank" rel="noopener noreferrer" class="platform-btn rounded-xl px-4 py-2.5 text-center font-medium text-white">YouTube</a>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-2 border-t border-violet-300/15">
+        <button id="modal-play-track" type="button" class="neon-pill px-4 py-2 rounded-xl text-xs font-semibold text-white">
+          ▶ Загрузить в плеер
+        </button>
+        <a id="modal-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-200 hover:text-white underline underline-offset-4">
+          Открыть в Drive
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[60] glass-panel px-4 py-2.5 rounded-xl text-xs sm:text-sm text-indigo-100 border border-violet-300/45 opacity-0 translate-y-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // Google Drive Folder & Cover Resolution Helper
+    // Drop local covers into /assets/covers/<slug>.jpg for reliable production.
+    // =========================================================================
+    const DRIVE_FOLDER_ID = '1Yecqm-f6gUNcV5EdkAZC87orlOF_Hblp';
+    const DRIVE_FOLDER_URL = `https://drive.google.com/drive/folders/${DRIVE_FOLDER_ID}`;
+
+    function buildSvgCoverDataUri(title, hueA, hueB) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#09071a"/>
+              <stop offset="52%" stop-color="${hueA}"/>
+              <stop offset="100%" stop-color="${hueB}"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" fill="url(#g)"/>
+          <circle cx="372" cy="146" r="78" fill="#e6e2ff" fill-opacity="0.22"/>
+          <path d="M0 370 L110 295 L205 340 L325 250 L512 355 L512 512 L0 512 Z" fill="#070514" fill-opacity="0.72"/>
+          <text x="32" y="468" fill="#f3f4ff" font-family="Space Grotesk, Inter, sans-serif" font-size="38" font-weight="700" letter-spacing="2">${title}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.trim())}`;
+    }
+
+    function resolveCoverUrl(slug, title, hueA, hueB, driveFileId = '') {
+      // Production path: /assets/covers/<slug>.jpg
+      // Optional Drive direct view fallback if a specific fileId is supplied.
+      return {
+        localSrc: `./assets/covers/${slug}.jpg`,
+        driveViewUrl: driveFileId
+          ? `https://drive.google.com/file/d/${driveFileId}/view?usp=sharing`
+          : DRIVE_FOLDER_URL,
+        fallbackSrc: buildSvgCoverDataUri(title, hueA, hueB),
+      };
+    }
+    // Confirmed Discography (10 Releases, starting with Cold Memory)
+    const releases = [
+      { title: 'Cold Memory', slug: 'cold-memory', year: '2026', durationSec: 217, rootHz: 55.0, hueA: '#2b2478', hueB: '#5c46d6' },
+      { title: 'BRIGHTSIDE', slug: 'brightside', year: '2026', durationSec: 192, rootHz: 55.0, hueA: '#2b2478', hueB: '#5c46d6' },
+      { title: 'FATE', slug: 'fate', year: '2026', durationSec: 178, rootHz: 58.27, hueA: '#1c2966', hueB: '#7a45d9' },
+      { title: 'Light Romance', slug: 'light-romance', year: '2026', durationSec: 214, rootHz: 61.74, hueA: '#27358a', hueB: '#6a7cff' },
+      { title: 'SILENCE', slug: 'silence', year: '2026', durationSec: 201, rootHz: 49.0, hueA: '#17143b', hueB: '#5736b8' },
+      { title: 'Vintage Heart', slug: 'vintage-heart', year: '2026', durationSec: 186, rootHz: 65.41, hueA: '#351c6e', hueB: '#4c74e8' },
+      { title: 'TEARS', slug: 'tears', year: '2026', durationSec: 224, rootHz: 51.91, hueA: '#151c4a', hueB: '#8648e5' },
+      { title: 'CHANCE', slug: 'chance', year: '2025', durationSec: 174, rootHz: 55.0, hueA: '#221c5e', hueB: '#3e7bfa' },
+      { title: 'HAPPY END', slug: 'happy-end', year: '2025', durationSec: 198, rootHz: 61.74, hueA: '#2a1d69', hueB: '#9152ff' },
+      { title: 'BLIND LOVE', slug: 'blind-love', year: '2025', durationSec: 207, rootHz: 49.0, hueA: '#121538', hueB: '#6353d6' },
+      { title: 'STAY IN MEMORY', slug: 'stay-in-memory', year: '2025', durationSec: 231, rootHz: 58.27, hueA: '#1d164d', hueB: '#4f8cff' },
+    ].map((item) => ({
+      ...item,
+      cover: resolveCoverUrl(item.slug, item.title, item.hueA, item.hueB),
+    }));
+
+    const upcomingReleases = [
+      { title: 'SORRY', year: '2026' },
+      { title: 'Void', year: '2026' },
+      { title: "doesn't matter", year: '2026' },
+      { title: 'STAY IN MEMORY 2', year: '2026' },
+    ];
+
+    // =========================================================================
+    // Synthesized Web Audio Ambient Synthwave Engine (Fallback)
+    // =========================================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let arpTimer = null;
+    let stepIndex = 0;
+
+    let currentIndex = 0;
+    let isPlaying = false;
+    let elapsedSec = 0;
+    let progressTimer = null;
+    let showAllReleases = false;
+    let modalReleaseIndex = 0;
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = (Number(document.getElementById('volume-slider').value) / 100) * 0.22;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function triggerSynthArpNote(rootHz) {
+      if (!audioCtx || !masterGain || !isPlaying) return;
+      const ratios = [1, 1.189, 1.498, 2, 1.498, 1.189, 1.335, 1.782];
+      const freq = rootHz * ratios[stepIndex % ratios.length];
+      stepIndex += 1;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, now);
+      filter.frequency.exponentialRampToValueAtTime(340, now + 0.36);
+
+      env.gain.setValueAtTime(0.001, now);
+      env.gain.linearRampToValueAtTime(0.26, now + 0.03);
+      env.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+      osc.connect(filter);
+      filter.connect(env);
+      env.connect(masterGain);
+
+      osc.start(now);
+      osc.stop(now + 0.4);
+    }
+
+    function startSynthEngine() {
+      stopSynthEngine();
+      ensureAudioContext();
+      const track = releases[currentIndex];
+      triggerSynthArpNote(track.rootHz);
+      arpTimer = setInterval(() => {
+        triggerSynthArpNote(releases[currentIndex].rootHz);
+      }, 420);
+    }
+
+    function stopSynthEngine() {
+      clearInterval(arpTimer);
+      arpTimer = null;
+    }
+
+    // =========================================================================
+    // Rendering & Player State
+    // =========================================================================
+    function attachCoverFallback(imgEl, coverObj) {
+      imgEl.src = coverObj.fallbackSrc;
+      // Attempt local /assets/covers/<slug>.jpg first; keep SVG if missing.
+      const probe = new Image();
+      probe.onload = () => {
+        imgEl.src = coverObj.localSrc;
+      };
+      probe.src = coverObj.localSrc;
+    }
+
+    function renderReleases() {
+      const grid = document.getElementById('releases-grid');
+      const visible = showAllReleases ? releases : releases.slice(0, 4);
+
+      grid.innerHTML = visible.map((track, idx) => `
+        <article class="release-card rounded-2xl p-2.5 flex flex-col cursor-pointer" data-release-index="${idx}">
+          <div class="relative aspect-square rounded-xl overflow-hidden bg-[#120d31] mb-2.5">
+            <img data-cover-index="${idx}" src="${track.cover.fallbackSrc}" alt="${track.title}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#060412]/80 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2 right-2 w-7 h-7 rounded-full neon-pill flex items-center justify-center text-white text-xs">→</span>
+          </div>
+          <div class="font-display font-semibold text-sm text-white truncate">${track.title}</div>
+          <div class="text-[11px] text-indigo-200/65 truncate">zx724 • ${track.year}</div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('img[data-cover-index]').forEach((img) => {
+        const i = Number(img.dataset.coverIndex);
+        attachCoverFallback(img, releases[i].cover);
+      });
+
+      grid.querySelectorAll('article[data-release-index]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const i = Number(card.dataset.releaseIndex);
+          loadTrack(i, true);
+          openReleaseModal(i);
+        });
+      });
+
+      const toggleBtn = document.getElementById('toggle-all-releases');
+      toggleBtn.textContent = showAllReleases ? 'Свернуть ↑' : `Все релизы (${releases.length}) →`;
+    }
+
+    function renderUpcoming() {
+      const list = document.getElementById('upcoming-list');
+      list.innerHTML = upcomingReleases.map((item) => `
+        <li class="flex items-start gap-3.5">
+          <span class="mt-0.5 w-7 h-7 rounded-full border border-violet-400/45 bg-violet-500/10 flex items-center justify-center text-indigo-200 shrink-0 text-xs">◔</span>
+          <div>
+            <div class="font-medium text-sm text-white leading-snug">${item.title}</div>
+            <div class="text-xs text-indigo-200/60">${item.year}</div>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function syncPlayerUI() {
+      const track = releases[currentIndex];
+      document.getElementById('player-title').textContent = track.title;
+      document.getElementById('player-artist').textContent = `zx724 • ${track.year} (WebAudio Synth)`;
+      attachCoverFallback(document.getElementById('player-cover'), track.cover);
+
+      document.getElementById('current-time').textContent = formatTime(elapsedSec);
+      document.getElementById('total-time').textContent = formatTime(track.durationSec);
+      document.getElementById('seek-slider').value = String((elapsedSec / track.durationSec) * 100);
+
+      document.getElementById('icon-play').classList.toggle('hidden', isPlaying);
+      document.getElementById('icon-pause').classList.toggle('hidden', !isPlaying);
+      document.getElementById('header-eq').classList.toggle('is-playing', isPlaying);
+    }
+
+    function startProgressLoop() {
+      clearInterval(progressTimer);
+      progressTimer = setInterval(() => {
+        if (!isPlaying) return;
+        elapsedSec += 1;
+        if (elapsedSec >= releases[currentIndex].durationSec) {
+          loadTrack((currentIndex + 1) % releases.length, true);
+          return;
+        }
+        syncPlayerUI();
+      }, 1000);
+    }
+
+    function loadTrack(index, autoplay = false) {
+      currentIndex = (index + releases.length) % releases.length;
+      elapsedSec = 0;
+      isPlaying = autoplay;
+      syncPlayerUI();
+
+      if (isPlaying) {
+        startSynthEngine();
+        startProgressLoop();
+        showToast(`Играет: zx724 — ${releases[currentIndex].title}`);
+      } else {
+        stopSynthEngine();
+        clearInterval(progressTimer);
+      }
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      syncPlayerUI();
+      if (isPlaying) {
+        startSynthEngine();
+        startProgressLoop();
+      } else {
+        stopSynthEngine();
+        clearInterval(progressTimer);
+      }
+    }
+
+    // Modals & Toast
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openReleaseModal(index) {
+      modalReleaseIndex = index;
+      const track = releases[index];
+      document.getElementById('modal-release-title').textContent = track.title;
+      document.getElementById('modal-release-meta').textContent = `zx724 • ${track.year}`;
+      document.getElementById('modal-drive-link').href = track.cover.driveViewUrl;
+      attachCoverFallback(document.getElementById('modal-release-cover'), track.cover);
+      openModal('release-modal');
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // Event Wiring
+    document.getElementById('hero-play-btn').addEventListener('click', () => {
+      loadTrack(currentIndex, true);
+      document.getElementById('player-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('play-btn').addEventListener('click', togglePlay);
+    document.getElementById('prev-btn').addEventListener('click', () => loadTrack(currentIndex - 1, true));
+    document.getElementById('next-btn').addEventListener('click', () => loadTrack(currentIndex + 1, true));
+
+    document.getElementById('seek-slider').addEventListener('input', (e) => {
+      const pct = Number(e.target.value);
+      elapsedSec = Math.floor((pct / 100) * releases[currentIndex].durationSec);
+      syncPlayerUI();
+    });
+
+    document.getElementById('volume-slider').addEventListener('input', (e) => {
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime((Number(e.target.value) / 100) * 0.22, audioCtx.currentTime, 0.03);
+      }
+    });
+
+    document.getElementById('fullscreen-btn').addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+          showToast('Полноэкранный режим включён');
+        } else {
+          await document.exitFullscreen();
+          showToast('Полноэкранный режим выключен');
+        }
+      } catch {
+        showToast('Полноэкранный режим недоступен в этом контейнере');
+      }
+    });
+
+    document.getElementById('toggle-all-releases').addEventListener('click', () => {
+      showAllReleases = !showAllReleases;
+      renderReleases();
+    });
+
+    document.getElementById('open-about-modal').addEventListener('click', () => openModal('about-modal'));
+    document.getElementById('modal-play-track').addEventListener('click', () => {
+      loadTrack(modalReleaseIndex, true);
+      closeModal('release-modal');
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    ['about-modal', 'release-modal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    document.getElementById('scroll-top-btn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Init
+    renderReleases();
+    renderUpcoming();
+    syncPlayerUI();
+  </script>
+</body>
+</html>
